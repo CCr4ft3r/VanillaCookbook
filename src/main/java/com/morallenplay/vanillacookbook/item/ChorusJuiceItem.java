@@ -39,7 +39,7 @@ public class ChorusJuiceItem extends JuiceItem {
 		}
 
 		if (entityLiving instanceof Player) {
-			((Player) entityLiving).getCooldowns().addCooldown(this, 20);
+			((Player) entityLiving).getCooldowns().addCooldown(stack, 20);
 		}
 
 	}

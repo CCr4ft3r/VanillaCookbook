@@ -8,43 +8,47 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.CraftingRecipe;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
 public class SetRemainderRecipe implements CraftingRecipe {
-	
-	//public static final RecipeSerializer<SetRemainderRecipe> SERIALIZER = new SetRemainderRecipe.Serializer();
-	
-	final String group;
-	final CraftingBookCategory category;
-	final ItemStack result;
-	final NonNullList<Ingredient> ingredients;
-	final List<ItemStack> contained;
-	final List<ItemStack> remainder;
-	private final boolean isSimple;
-	   
-	   public SetRemainderRecipe(String group, CraftingBookCategory category, ItemStack output, List<Ingredient> ingredients, List<ItemStack> contained, List<ItemStack> container) {
-		   this.group = group;
-		   this.category = category;
-		   this.result = output;
-		   this.ingredients = NonNullList.of(Ingredient.EMPTY, ingredients.toArray(Ingredient[]::new));
-		   this.contained = contained;
-		   this.remainder = container;
-		   this.isSimple = ingredients.stream().allMatch(Ingredient::isSimple);
-	   }
-	
-	@Override
-	public RecipeType<?> getType() {
-		return RecipeType.CRAFTING;
-		}
 
-	@Override
-	public boolean matches(CraftingInput input, Level level) {
+    //public static final RecipeSerializer<SetRemainderRecipe> SERIALIZER = new SetRemainderRecipe.Serializer();
+
+    final String group;
+    final CraftingBookCategory category;
+    final ItemStack result;
+    final List<Ingredient> ingredients;
+    final List<ItemStack> contained;
+    final List<ItemStack> remainder;
+    private final boolean isSimple;
+    private PlacementInfo placementInfo;
+
+    public SetRemainderRecipe(String group, CraftingBookCategory category, ItemStack output, List<Ingredient> ingredients, List<ItemStack> contained, List<ItemStack> container) {
+        this.group = group;
+        this.category = category;
+        this.result = output;
+        this.ingredients = List.of(ingredients.toArray(Ingredient[]::new));
+        this.contained = contained;
+        this.remainder = container;
+        this.isSimple = ingredients.stream().allMatch(Ingredient::isSimple);
+    }
+
+    @Override
+    public RecipeType<CraftingRecipe> getType() {
+        return RecipeType.CRAFTING;
+    }
+
+    @Override
+    public PlacementInfo placementInfo() {
+        if (this.placementInfo == null) {
+            this.placementInfo = PlacementInfo.create(this.ingredients);
+        }
+        return this.placementInfo;
+    }
+
+    @Override
+    public boolean matches(CraftingInput input, Level level) {
         if (input.ingredientCount() != this.ingredients.size()) {
             return false;
         } else if (!isSimple) {
@@ -59,79 +63,65 @@ public class SetRemainderRecipe implements CraftingRecipe {
                 : input.stackedContents().canCraft(this, null);
         }
     }
-	
-	@Override
+
+    @Override
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         return this.result.copy();
     }
 
-	@Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height >= this.ingredients.size();
-    }
-
-	@Override
-    public ItemStack getResultItem(HolderLookup.Provider registries) {
-        return this.result;
-    }
-	
-	
-	@Override
-    public String getGroup() {
+    @Override
+    public String group() {
         return this.group;
     }
-	
-	@Override
+
+    @Override
     public CraftingBookCategory category() {
         return this.category;
     }
-	
-	public ItemStack getResult() {
+
+    public ItemStack getResult() {
         return this.result;
     }
-	
-	@Override
-    public NonNullList<Ingredient> getIngredients() {
+
+    public List<Ingredient> getIngredients() {
         return this.ingredients;
     }
-	
-	public List<ItemStack> getContained() {
+
+    public List<ItemStack> getContained() {
         return this.contained;
     }
-	
-	public List<ItemStack> getContainer() {
+
+    public List<ItemStack> getContainer() {
         return this.remainder;
     }
-	
-	@Override
-	public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
-	      NonNullList<ItemStack> nonnulllist = NonNullList.withSize(input.size(), ItemStack.EMPTY);
 
-	      for(int i = 0; i < nonnulllist.size(); ++i) {
-	         ItemStack item = input.getItem(i);
-	         
-	         for (int j = 0; j < contained.size(); ++j) {
-	        	 
-	        	 if(contained.get(j).is(item.getItem())) {
-	        		 
-	        	 	if (remainder.get(j).is(Items.CARROT_ON_A_STICK.getDefaultInstance().getItem())) {
-	        	 		ItemStack itemstack = item.copy();
-	                    itemstack.setCount(1);
-	                    nonnulllist.set(i, itemstack);
-	        	 	} else {
-	        	 		nonnulllist.set(i, remainder.get(j).copy());
-	        	 	}
-	        	 }
-	      	 }
-	         
-	      }
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+        NonNullList<ItemStack> nonnulllist = NonNullList.withSize(input.size(), ItemStack.EMPTY);
 
-	      return nonnulllist;
-	   }
+        for (int i = 0; i < nonnulllist.size(); ++i) {
+            ItemStack item = input.getItem(i);
 
-	@Override
-	public RecipeSerializer<?> getSerializer() {
-		return RecipeSerializerRegistry.SET_REMAINDER_RECIPE.get();
-	}
-	
+            for (int j = 0; j < contained.size(); ++j) {
+
+                if (contained.get(j).is(item.getItem())) {
+
+                    if (remainder.get(j).is(Items.CARROT_ON_A_STICK.getDefaultInstance().getItem())) {
+                        ItemStack itemstack = item.copy();
+                        itemstack.setCount(1);
+                        nonnulllist.set(i, itemstack);
+                    } else {
+                        nonnulllist.set(i, remainder.get(j).copy());
+                    }
+                }
+            }
+        }
+
+        return nonnulllist;
+    }
+
+    @Override
+    public RecipeSerializer<? extends CraftingRecipe> getSerializer() {
+        return RecipeSerializerRegistry.SET_REMAINDER_RECIPE.get();
+    }
 }

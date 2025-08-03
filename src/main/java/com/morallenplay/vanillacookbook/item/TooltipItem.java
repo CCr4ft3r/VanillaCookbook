@@ -7,14 +7,14 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import com.morallenplay.vanillacookbook.setup.Config;
 //import com.morallenplay.vanillacookbook.setup.Config;
 import com.morallenplay.vanillacookbook.util.TooltipUtils;
+import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 public class TooltipItem extends Item{
 	private final boolean hasFoodEffectTooltip;
@@ -37,17 +37,16 @@ public class TooltipItem extends Item{
 		this.hasFoodEffectTooltip = hasFoodEffectTooltip;
 		this.hasCustomTooltip = hasCustomTooltip;
 	}
-	
-	@OnlyIn(Dist.CLIENT)
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag isAdvanced) {
-		
+
+	@Override
+	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay, Consumer<Component> tooltipAdder, TooltipFlag flag) {
 		if (this.hasCustomTooltip && Config.FOOD_SPECIAL_TOOLTIPS.get()) {
 			MutableComponent textEmpty = TooltipUtils.getTranslation("tooltip." + BuiltInRegistries.ITEM.getKey(this).getPath());
-			tooltip.add(textEmpty.withStyle(ChatFormatting.BLUE));
+			tooltipAdder.accept(textEmpty.withStyle(ChatFormatting.BLUE));
 		}
-		
+
 		if (this.hasFoodEffectTooltip && Config.FOOD_EFFECT_TOOLTIPS.get()) {
-			TooltipUtils.addFoodEffectTooltip(stack, tooltip::add, 1.0F, context.tickRate());
+			TooltipUtils.addFoodEffectTooltip(stack, tooltipAdder, 1.0F, context.tickRate());
 		}
 	}
 }

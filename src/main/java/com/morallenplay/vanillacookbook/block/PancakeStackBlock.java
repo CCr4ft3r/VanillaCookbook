@@ -2,6 +2,8 @@ package com.morallenplay.vanillacookbook.block;
 
 import java.util.stream.Stream;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
@@ -12,7 +14,6 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.sounds.SoundSource;
@@ -23,112 +24,108 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.Level;
 
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public class PancakeStackBlock extends Block {
 
-	public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 4);
+    public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 4);
 
-	protected static final VoxelShape[] SHAPES = new VoxelShape[] { Stream.of(
-			Block.box(3, 0, 3, 13, 2, 13),
-			Block.box(2, 2, 3, 12, 4, 13),
-			Block.box(3, 4, 3, 13, 6, 13),
-			Block.box(3, 6, 4, 13, 8, 14),
-			Block.box(3, 8, 3, 13, 10, 13)
-			).reduce((v1, v2) -> {return Shapes.join(v1, v2, BooleanOp.OR);}).get(),
-			Stream.of(
-					Block.box(3, 0, 3, 13, 2, 13),
-					Block.box(2, 2, 3, 12, 4, 13),
-					Block.box(3, 4, 3, 13, 6, 13),
-					Block.box(3, 6, 4, 13, 8, 14)
-					).reduce((v1, v2) -> {return Shapes.join(v1, v2, BooleanOp.OR);}).get(),
-			Stream.of(
-					Block.box(3, 0, 3, 13, 2, 13),
-					Block.box(2, 2, 3, 12, 4, 13),
-					Block.box(3, 4, 3, 13, 6, 13)
-					).reduce((v1, v2) -> {return Shapes.join(v1, v2, BooleanOp.OR);}).get(),
-			Shapes.join(Block.box(3, 0, 3, 13, 2, 13), Block.box(2, 2, 3, 12, 4, 13), BooleanOp.OR),
-			Block.box(3, 0, 3, 13, 2, 13) };
+    protected static final VoxelShape[] SHAPES = new VoxelShape[]{Stream.of(
+        Block.box(3, 0, 3, 13, 2, 13),
+        Block.box(2, 2, 3, 12, 4, 13),
+        Block.box(3, 4, 3, 13, 6, 13),
+        Block.box(3, 6, 4, 13, 8, 14),
+        Block.box(3, 8, 3, 13, 10, 13)
+    ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get(),
+        Stream.of(
+            Block.box(3, 0, 3, 13, 2, 13),
+            Block.box(2, 2, 3, 12, 4, 13),
+            Block.box(3, 4, 3, 13, 6, 13),
+            Block.box(3, 6, 4, 13, 8, 14)
+        ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get(),
+        Stream.of(
+            Block.box(3, 0, 3, 13, 2, 13),
+            Block.box(2, 2, 3, 12, 4, 13),
+            Block.box(3, 4, 3, 13, 6, 13)
+        ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get(),
+        Shapes.join(Block.box(3, 0, 3, 13, 2, 13), Block.box(2, 2, 3, 12, 4, 13), BooleanOp.OR),
+        Block.box(3, 0, 3, 13, 2, 13)};
 
-	public PancakeStackBlock(BlockBehaviour.Properties builder) {
-		super(builder);
-		this.registerDefaultState(this.stateDefinition.any().setValue(BITES, Integer.valueOf(0)));
-	}
+    public PancakeStackBlock(BlockBehaviour.Properties builder) {
+        super(builder);
+        this.registerDefaultState(this.stateDefinition.any().setValue(BITES, 0));
+    }
 
-	public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
-		return SHAPES[state.getValue(BITES)];
-	}
+    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
+        return SHAPES[state.getValue(BITES)];
+    }
 
-	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(BITES);
-	}
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(BITES);
+    }
 
-	public int getAnalogOutputSignal(BlockState blockState, Level worldIn, BlockPos pos) {
-		return (5 - blockState.getValue(BITES)) * 2;
-	}
-	
-	@Override
-    protected ItemInteractionResult useItemOn(
-        ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult)
-    {
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-	}
+    public int getAnalogOutputSignal(BlockState blockState, Level worldIn, BlockPos pos) {
+        return (5 - blockState.getValue(BITES)) * 2;
+    }
 
-	@Override
+    @Override
+    protected InteractionResult useItemOn(
+        ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        return InteractionResult.PASS;
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-		if (level.isClientSide) {
-			if (this.eatCake(level, pos, state, player) == InteractionResult.SUCCESS) {
-				return InteractionResult.SUCCESS;
-			}
+        if (level.isClientSide) {
+            if (this.eatCake(level, pos, state, player) == InteractionResult.SUCCESS) {
+                return InteractionResult.SUCCESS;
+            }
 
-			if (player.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()) {
-				return InteractionResult.CONSUME;
-			}
-		}
+            if (player.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()) {
+                return InteractionResult.CONSUME;
+            }
+        }
 
-		return this.eatCake(level, pos, state, player);
-	}
+        return this.eatCake(level, pos, state, player);
+    }
 
-	private InteractionResult eatCake(LevelAccessor world, BlockPos pos, BlockState state, Player player) {
-		if (!player.canEat(false)) {
-			return InteractionResult.PASS;
-		} else {
-			player.awardStat(Stats.EAT_CAKE_SLICE);
-			player.getFoodData().eat(5, 0.66F);
-			int i = state.getValue(BITES);
-			if (i < 4) {
-				world.setBlock(pos, state.setValue(BITES, Integer.valueOf(i + 1)), 3);
-			} else {
-				world.removeBlock(pos, false);
-			}
-			
-			world.playSound(null, pos, SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.7F, 0.9F);
-			return InteractionResult.SUCCESS;
-		}
-	}
+    private InteractionResult eatCake(LevelAccessor world, BlockPos pos, BlockState state, Player player) {
+        if (!player.canEat(false)) {
+            return InteractionResult.PASS;
+        } else {
+            player.awardStat(Stats.EAT_CAKE_SLICE);
+            player.getFoodData().eat(5, 0.66F);
+            int i = state.getValue(BITES);
+            if (i < 4) {
+                world.setBlock(pos, state.setValue(BITES, i + 1), 3);
+            } else {
+                world.removeBlock(pos, false);
+            }
 
-	public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn,
-			BlockPos currentPos, BlockPos facingPos) {
-		return facing == Direction.DOWN && !stateIn.canSurvive(worldIn, currentPos) ? Blocks.AIR.defaultBlockState()
-				: super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
-	}
+            world.playSound(null, pos, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 0.7F, 0.9F);
+            return InteractionResult.SUCCESS;
+        }
+    }
 
-	@SuppressWarnings("deprecation")
-	public boolean canSurvive(BlockState state, LevelReader worldIn, BlockPos pos) {
-		return worldIn.getBlockState(pos.below()).isSolid();
-	}
+    @Override
+    protected BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess scheduledTickAccess, BlockPos currentPos, Direction facing, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
+        return  facing == Direction.DOWN && !stateIn.canSurvive(worldIn, currentPos) ? Blocks.AIR.defaultBlockState()
+            :  super.updateShape(stateIn, worldIn, scheduledTickAccess, currentPos, facing, neighborPos, neighborState, random);
+    }
 
-	public boolean hasAnalogOutputSignal(BlockState state) {
-		return true;
-	}
+    @SuppressWarnings("deprecation")
+    public boolean canSurvive(BlockState state, LevelReader worldIn, BlockPos pos) {
+        return worldIn.getBlockState(pos.below()).isSolid();
+    }
 
-	public boolean isPathfindable(BlockState state, BlockGetter worldIn, BlockPos pos, PathComputationType type) {
-		return false;
-	}
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
+        return false;
+    }
 
 }

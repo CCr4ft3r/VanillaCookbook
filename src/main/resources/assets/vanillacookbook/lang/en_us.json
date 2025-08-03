@@ -119,7 +119,7 @@
 	
 	"item.vanillacookbook.mana_roll": "Mana Roll",
 	"item.vanillacookbook.tater_puffs": "Tater Puffs",
-	
+
 	"block.vanillacookbook.berry_cake": "Berry Cake",
 	"block.vanillacookbook.carrot_cake": "Carrot Cake",
 	"block.vanillacookbook.cheesecake": "Cheesecake",
@@ -132,6 +132,19 @@
 	"block.vanillacookbook.glow_berry_cake": "Glow Berry Cake",
 	"block.vanillacookbook.pancake_stack": "Pancake Stack",
 	"block.vanillacookbook.brownie_tray": "Brownie Tray",
+
+	"item.vanillacookbook.berry_cake": "Berry Cake",
+	"item.vanillacookbook.carrot_cake": "Carrot Cake",
+	"item.vanillacookbook.cheesecake": "Cheesecake",
+	"item.vanillacookbook.chocolate_cake": "Chocolate Cake",
+	"item.vanillacookbook.mohnkuchen": "Mohnkuchen",
+	"item.vanillacookbook.ice_cream_cake": "Ice Cream Cake",
+	"item.vanillacookbook.rose_cake": "Rose Cake",
+	"item.vanillacookbook.chorus_cake": "Chorus Cake",
+	"item.vanillacookbook.book_cake": "Book Cake",
+	"item.vanillacookbook.glow_berry_cake": "Glow Berry Cake",
+	"item.vanillacookbook.pancake_stack": "Pancake Stack",
+	"item.vanillacookbook.brownie_tray": "Brownie Tray",
 	
 	"vanillacookbook.tooltip.cheese": "Clears All Effects",
 	"vanillacookbook.tooltip.golden_fruit_salad": "Heals 2 Hearts",

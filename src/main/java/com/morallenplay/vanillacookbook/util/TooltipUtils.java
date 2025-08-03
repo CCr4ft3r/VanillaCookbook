@@ -5,6 +5,7 @@ import com.morallenplay.vanillacookbook.VanillaCookbook;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -13,11 +14,12 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.ConsumeEffect;
+
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -30,37 +32,39 @@ public class TooltipUtils {
 	}
 	
 	@SuppressWarnings("rawtypes")
-	@OnlyIn(Dist.CLIENT)
 	public static void addFoodEffectTooltip(ItemStack stack, Consumer<Component> tooltipAdder, float durationFactor, float tickRate) {
-		FoodProperties foodStats = stack.getFoodProperties(null);
-		if (foodStats == null) {
+		Consumable consumable = stack.get(DataComponents.CONSUMABLE);
+		if (consumable == null) {
 			return;
 		}
 
-		List<FoodProperties.PossibleEffect> effectList = foodStats.effects();
+		List<ConsumeEffect> effectList = consumable.onConsumeEffects();
 		List<Pair<Holder<Attribute>, AttributeModifier>> attributeList = Lists.newArrayList();
 		MutableComponent mutableComponent;
 
 		if (effectList.isEmpty()) {
 			tooltipAdder.accept(NO_EFFECTS);
 		} else {
-			for (FoodProperties.PossibleEffect possibleEffect : effectList) {
-				MobEffectInstance instance = possibleEffect.effect();
-				mutableComponent = Component.translatable(instance.getDescriptionId());
-				MobEffect effect = instance.getEffect().value();
-				effect.createModifiers(instance.getAmplifier(), (attributeHolder, attributeModifier) -> {
-					attributeList.add(new Pair<>(attributeHolder, attributeModifier));
-				});
+			for (ConsumeEffect consumeEffect : effectList) {
+				if (consumeEffect instanceof ApplyStatusEffectsConsumeEffect applyStatusEffectsConsumeEffect) {
+                    for (MobEffectInstance instance : applyStatusEffectsConsumeEffect.effects()) {
+                        mutableComponent = Component.translatable(instance.getDescriptionId());
+                        MobEffect effect = instance.getEffect().value();
+                        effect.createModifiers(instance.getAmplifier(), (attributeHolder, attributeModifier) -> {
+                            attributeList.add(new Pair<>(attributeHolder, attributeModifier));
+                        });
 
-				if (instance.getAmplifier() > 0) {
-					mutableComponent = Component.translatable("potion.withAmplifier", mutableComponent, Component.translatable("potion.potency." + instance.getAmplifier()));
-				}
+                        if (instance.getAmplifier() > 0) {
+                            mutableComponent = Component.translatable("potion.withAmplifier", mutableComponent, Component.translatable("potion.potency." + instance.getAmplifier()));
+                        }
 
-				if (instance.getDuration() > 20) {
-					mutableComponent = Component.translatable("potion.withDuration", mutableComponent, MobEffectUtil.formatDuration(instance, durationFactor, tickRate));
-				}
+                        if (instance.getDuration() > 20) {
+                            mutableComponent = Component.translatable("potion.withDuration", mutableComponent, MobEffectUtil.formatDuration(instance, durationFactor, tickRate));
+                        }
 
-				tooltipAdder.accept(mutableComponent.withStyle(effect.getCategory().getTooltipFormatting()));
+                        tooltipAdder.accept(mutableComponent.withStyle(effect.getCategory().getTooltipFormatting()));
+                    }
+                }
 			}
 		}
 
