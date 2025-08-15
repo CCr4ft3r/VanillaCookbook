@@ -1,21 +1,13 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:cocoa_beans"
-    },
-    {
-      "tag": "c:foods/milk"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:pitcher_pod"
-    }
+    "minecraft:cocoa_beans",
+    "#c:foods/milk",
+    "minecraft:sugar",
+    "minecraft:pitcher_pod"
   ],
   "result": {
-   "id": "vanillacookbook:pitcher_praline",
+    "id": "vanillacookbook:pitcher_praline",
     "count": 8
   }
 }

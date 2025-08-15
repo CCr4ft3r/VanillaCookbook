@@ -1,14 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "base": {
-    "item": "minecraft:golden_apple"
-  },
-  "addition": {
-    "item": "minecraft:netherite_ingot"
-  },
-  "template": {
-    "item": "minecraft:paper"
-  },
+  "base": "minecraft:golden_apple",
+  "addition": "minecraft:netherite_ingot",
+  "template": "minecraft:paper",
   "result": {
     "id": "vanillacookbook:netherite_apple"
   }

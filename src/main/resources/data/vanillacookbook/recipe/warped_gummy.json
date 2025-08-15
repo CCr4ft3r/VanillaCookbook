@@ -1,24 +1,14 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:warped_wart_block"
-    },
-    {
-      "item": "minecraft:bone"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:warped_wart_block",
+    "minecraft:bone",
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "minecraft:sugar"
   ],
   "result": {
-   "id": "vanillacookbook:warped_gummy",
+    "id": "vanillacookbook:warped_gummy",
     "count": 3
   }
 }

@@ -19,6 +19,6 @@ public class LootConfigCondition implements LootItemCondition {
 
 	@Override
 	public LootItemConditionType getType() {
-		return ConditionRegistry.LOOT_CONFIG.get();
+		return ConditionRegistry.LOOT_CONFIG;
 	}
 }

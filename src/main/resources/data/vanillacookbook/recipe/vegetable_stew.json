@@ -1,50 +1,15 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "vanillacookbook:fd_config"
-    }
-  ],
-  "type": "minecraft:crafting_shapeless",
+"type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "type": "neoforge:compound",
-      "children": [
-        {
-          "item": "minecraft:potato"
-        },
-        {
-          "item": "minecraft:beetroot"
-        }
-      ]
-    },
-    {
-      "type": "neoforge:compound",
-      "children": [
-        {
-          "item": "minecraft:potato"
-        },
-        {
-          "item": "minecraft:beetroot"
-        }
-      ]
-    },
-    {
-      "item": "minecraft:pumpkin"
-    },
-    {
-      "tag": "c:mushrooms"
-    },
-    {
-      "item": "minecraft:kelp"
-    }
+    "minecraft:bowl",
+    "minecraft:carrot",
+    "#c:foods/vegetable_soup_ingredient",
+    "#c:foods/vegetable_soup_ingredient",
+    "minecraft:pumpkin",
+    "#c:mushrooms",
+    "minecraft:kelp"
   ],
   "result": {
-   "id": "vanillacookbook:vegetable_stew"
+    "id": "vanillacookbook:vegetable_stew"
   }
 }

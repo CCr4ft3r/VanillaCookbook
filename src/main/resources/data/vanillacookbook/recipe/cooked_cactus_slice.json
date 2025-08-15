@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smelting",
   "category": "food",
-  "ingredient": {
-    "item": "vanillacookbook:cactus_slice"
-  },
+  "ingredient": [
+"vanillacookbook:cactus_slice"
+  ],
   "result": {
   "id": "vanillacookbook:cooked_cactus_slice" 
   },

@@ -1,9 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "vanillacookbook:fd_config"
-    }
-  ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "   ",
@@ -11,15 +6,11 @@
     "   "
   ],
   "key": {
-    "W": {
-      "tag": "c:crops/wheat"
-    },
-    "B": {
-      "item": "minecraft:sweet_berries"
-    }
+    "W": "#c:crops/wheat",
+    "B": "minecraft:sweet_berries"
   },
   "result": {
-   "id": "vanillacookbook:berry_cookie",
+    "id": "vanillacookbook:berry_cookie",
     "count": 8
   }
 }

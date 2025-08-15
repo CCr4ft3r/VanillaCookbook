@@ -5,9 +5,7 @@
     "# "
   ],
   "key": {
-    "#": {
-      "item": "minecraft:cactus"
-    }
+    "#": ["minecraft:cactus"]
   },
   "result": {
    "id": "vanillacookbook:cactus_slice",

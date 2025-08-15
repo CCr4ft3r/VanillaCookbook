@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smelting",
   "category": "food",
-  "ingredient": {
-    "item": "minecraft:apple"
-  },
+  "ingredient": [
+    "minecraft:apple"
+  ],
   "result": {
   "id": "vanillacookbook:baked_apple"
   },

@@ -1,23 +1,13 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-  	{
-      "item": "vanillacookbook:pancake"
-    },
-    {
-      "item": "vanillacookbook:pancake"
-    },
-    {
-      "item": "vanillacookbook:pancake"
-    },
-    {
-      "item": "vanillacookbook:pancake"
-    },
-    {
-      "item": "vanillacookbook:pancake"
-    }
+    "vanillacookbook:pancake",
+    "vanillacookbook:pancake",
+    "vanillacookbook:pancake",
+    "vanillacookbook:pancake",
+    "vanillacookbook:pancake"
   ],
   "result": {
-   "id": "vanillacookbook:pancake_stack"
+    "id": "vanillacookbook:pancake_stack"
   }
 }

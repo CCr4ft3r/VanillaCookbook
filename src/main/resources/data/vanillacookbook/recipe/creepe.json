@@ -1,23 +1,13 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-  	{
-      "tag": "c:crops/wheat"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "tag": "c:foods/milk"
-    },
-    {
-      "item": "minecraft:gunpowder"
-    }
+    "#c:crops/wheat",
+    "minecraft:sugar",
+    "#c:eggs",
+    "#c:foods/milk",
+    "minecraft:gunpowder"
   ],
   "result": {
-   "id": "vanillacookbook:creepe"
+    "id": "vanillacookbook:creepe"
   }
 }

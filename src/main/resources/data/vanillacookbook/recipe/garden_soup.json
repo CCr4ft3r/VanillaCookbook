@@ -1,20 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "item": "minecraft:potato"
-    },
-    {
-      "item": "minecraft:beetroot"
-    }
+    "minecraft:bowl",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:beetroot"
   ],
   "result": {
-   "id": "vanillacookbook:garden_soup"
+    "id": "vanillacookbook:garden_soup"
   }
 }

@@ -1,28 +1,13 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "vanillacookbook:fd_config"
-    }
-  ],
-  "type": "minecraft:crafting_shapeless",
+"type": "minecraft:crafting_shapeless",
   "ingredients": [
-  	{
-      "item": "minecraft:bowl"
-    },
-    {
-      "tag": "c:foods/raw_meat"
-    },
-    {
-      "item": "minecraft:bone"
-    },
-    {
-      "item": "minecraft:bone"
-    },
-    {
-      "item": "minecraft:carrot"
-    }
+    "minecraft:bowl",
+    "#c:foods/raw_meat",
+    "minecraft:bone",
+    "minecraft:bone",
+    "minecraft:carrot"
   ],
   "result": {
-   "id": "vanillacookbook:meaty_stew"
+    "id": "vanillacookbook:meaty_stew"
   }
 }

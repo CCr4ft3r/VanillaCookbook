@@ -1,25 +1,12 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "vanillacookbook:fd_config"
-    }
-  ],
-  "type": "minecraft:crafting_shapeless",
+"type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "minecraft:pumpkin"
-    },
-    {
-      "item": "minecraft:pumpkin_seeds"
-    },
-    {
-      "item": "minecraft:pumpkin_seeds"
-    }
+    "minecraft:bowl",
+    "minecraft:pumpkin",
+    "minecraft:pumpkin_seeds",
+    "minecraft:pumpkin_seeds"
   ],
   "result": {
-   "id": "vanillacookbook:pumpkin_soup"
+    "id": "vanillacookbook:pumpkin_soup"
   }
 }

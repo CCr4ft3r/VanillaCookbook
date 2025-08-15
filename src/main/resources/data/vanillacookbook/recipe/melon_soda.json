@@ -1,24 +1,10 @@
 {
-  "type": "vanillacookbook:set_remainder",
+  "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "vanillacookbook:melon_juice"
-    },
-    {
-      "item": "minecraft:dragon_breath"
-    }
-  ],
-  "contained": [
-    {
-      "id": "minecraft:dragon_breath"
-    }
-  ],
-  "container": [
-    {
-      "id": "minecraft:glass_bottle"
-    }
+    "vanillacookbook:melon_juice",
+    "minecraft:dragon_breath"
   ],
   "result": {
-   "id": "vanillacookbook:melon_soda"
+    "id": "vanillacookbook:melon_soda"
   }
 }

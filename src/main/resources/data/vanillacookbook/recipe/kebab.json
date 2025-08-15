@@ -1,20 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:rods/wooden"
-    },
-    {
-      "tag": "c:foods/raw_meat"
-    },
-    {
-      "item": "minecraft:potato"
-    },
-    {
-      "tag": "c:mushrooms"
-    }
+    "#c:rods/wooden",
+    "#c:foods/raw_meat",
+    "minecraft:potato",
+    "#c:mushrooms"
   ],
   "result": {
-   "id": "vanillacookbook:kebab"
+    "id": "vanillacookbook:kebab"
   }
 }

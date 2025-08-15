@@ -1,9 +1,9 @@
 {
   "type": "minecraft:campfire_cooking",
   "category": "food",
-  "ingredient": {
-    "item": "minecraft:bamboo"
-  },
+  "ingredient": [
+"minecraft:bamboo"
+  ],
   "result": {
   "id": "vanillacookbook:cooked_bamboo" 
   },

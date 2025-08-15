@@ -1,20 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "minecraft:glistering_melon_slice"
-    },
-    {
-      "item": "minecraft:glow_berries"
-    },
-    {
-      "item": "minecraft:honeycomb"
-    }
+    "minecraft:bowl",
+    "minecraft:glistering_melon_slice",
+    "minecraft:glow_berries",
+    "minecraft:honeycomb"
   ],
   "result": {
-   "id": "vanillacookbook:golden_fruit_salad"
+    "id": "vanillacookbook:golden_fruit_salad"
   }
 }

@@ -1,9 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "vanillacookbook:fd_config"
-    }
-  ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "   ",
@@ -11,15 +6,11 @@
     "   "
   ],
   "key": {
-    "W": {
-      "tag": "c:crops/wheat"
-    },
-    "H": {
-      "item": "minecraft:honey_bottle"
-    }
+    "W": "#c:crops/wheat",
+    "H": "minecraft:honey_bottle"
   },
   "result": {
-   "id": "vanillacookbook:honey_cookie",
+    "id": "vanillacookbook:honey_cookie",
     "count": 8
   }
 }

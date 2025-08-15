@@ -1,20 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "minecraft:potato"
-    },
-    {
-      "item": "minecraft:potato"
-    },
-    {
-      "tag": "c:foods/milk"
-    }
+    "minecraft:bowl",
+    "minecraft:potato",
+    "minecraft:potato",
+    "#c:foods/milk"
   ],
   "result": {
-   "id": "vanillacookbook:mashed_potatoes"
+    "id": "vanillacookbook:mashed_potatoes"
   }
 }

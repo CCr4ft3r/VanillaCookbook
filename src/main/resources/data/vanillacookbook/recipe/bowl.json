@@ -6,9 +6,9 @@
     " A "
   ],
   "key": {
-    "A": {
-      "item": "minecraft:armadillo_scute"
-    }
+    "A": [
+      "minecraft:armadillo_scute"
+    ]
   },
   "result": {
    "id": "minecraft:bowl"

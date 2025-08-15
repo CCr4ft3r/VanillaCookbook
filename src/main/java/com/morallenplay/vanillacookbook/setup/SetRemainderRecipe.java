@@ -3,7 +3,6 @@ package com.morallenplay.vanillacookbook.setup;
 import java.util.List;
 
 import com.morallenplay.vanillacookbook.registry.RecipeSerializerRegistry;
-
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +20,6 @@ public class SetRemainderRecipe implements CraftingRecipe {
     final List<Ingredient> ingredients;
     final List<ItemStack> contained;
     final List<ItemStack> remainder;
-    private final boolean isSimple;
     private PlacementInfo placementInfo;
 
     public SetRemainderRecipe(String group, CraftingBookCategory category, ItemStack output, List<Ingredient> ingredients, List<ItemStack> contained, List<ItemStack> container) {
@@ -31,7 +29,6 @@ public class SetRemainderRecipe implements CraftingRecipe {
         this.ingredients = List.of(ingredients.toArray(Ingredient[]::new));
         this.contained = contained;
         this.remainder = container;
-        this.isSimple = ingredients.stream().allMatch(Ingredient::isSimple);
     }
 
     @Override
@@ -51,12 +48,6 @@ public class SetRemainderRecipe implements CraftingRecipe {
     public boolean matches(CraftingInput input, Level level) {
         if (input.ingredientCount() != this.ingredients.size()) {
             return false;
-        } else if (!isSimple) {
-            var nonEmptyItems = new java.util.ArrayList<ItemStack>(input.ingredientCount());
-            for (var item : input.items())
-                if (!item.isEmpty())
-                    nonEmptyItems.add(item);
-            return net.neoforged.neoforge.common.util.RecipeMatcher.findMatches(nonEmptyItems, this.ingredients) != null;
         } else {
             return input.size() == 1 && this.ingredients.size() == 1
                 ? this.ingredients.getFirst().test(input.getItem(0))
@@ -122,6 +113,6 @@ public class SetRemainderRecipe implements CraftingRecipe {
 
     @Override
     public RecipeSerializer<? extends CraftingRecipe> getSerializer() {
-        return RecipeSerializerRegistry.SET_REMAINDER_RECIPE.get();
+        return RecipeSerializerRegistry.SET_REMAINDER_RECIPE;
     }
 }

@@ -1,23 +1,13 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-  	{
-      "tag": "c:crops/wheat"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "tag": "c:foods/milk"
-    },
-    {
-      "item": "minecraft:sweet_berries"
-    }
+    "#c:crops/wheat",
+    "minecraft:sugar",
+    "#c:eggs",
+    "#c:foods/milk",
+    "minecraft:sweet_berries"
   ],
   "result": {
-   "id": "vanillacookbook:berry_pancake"
+    "id": "vanillacookbook:berry_pancake"
   }
 }

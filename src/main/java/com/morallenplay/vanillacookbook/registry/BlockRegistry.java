@@ -13,35 +13,39 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.DeferredBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.function.Supplier;
-
 public class BlockRegistry {
-
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(VanillaCookbook.MODID);
 
     private static BlockBehaviour.@NotNull Properties properties(String id) {
         return BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(VanillaCookbook.MODID, id)));
     }
 
-    public static final DeferredBlock<Block> BERRY_CAKE = BLOCKS.register("berry_cake", () -> new CakesBlock(properties("berry_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> CARROT_CAKE = BLOCKS.register("carrot_cake", () -> new CakesBlock(properties("carrot_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> CHEESECAKE = BLOCKS.register("cheesecake", () -> new CheesecakeBlock(properties("cheesecake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> CHOCOLATE_CAKE = BLOCKS.register("chocolate_cake", () -> new CakesBlock(properties("chocolate_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> MOHNKUCHEN = BLOCKS.register("mohnkuchen", () -> new SliceCakeBlock(properties("mohnkuchen").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> ICE_CREAM_CAKE = BLOCKS.register("ice_cream_cake", () -> new CakesBlock(properties("ice_cream_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> ROSE_CAKE = BLOCKS.register("rose_cake", () -> new CakesBlock(properties("rose_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> BOOK_CAKE = BLOCKS.register("book_cake", () -> new BookCakeBlock(properties("book_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> PANCAKE_STACK = BLOCKS.register("pancake_stack", () -> new PancakeStackBlock(properties("pancake_stack").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> CHORUS_CAKE = BLOCKS.register("chorus_cake", () -> new ChorusCakeBlock(properties("chorus_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<Block> GLOW_BERRY_CAKE = BLOCKS.register("glow_berry_cake", () -> new CakesBlock(properties("glow_berry_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY).lightLevel((p_152684_) -> {
+    private static ResourceKey<Block> createKey(String path) {
+        final ResourceLocation identifier = ResourceLocation.fromNamespaceAndPath(VanillaCookbook.MODID, path);
+        return ResourceKey.create(Registries.BLOCK, identifier);
+    }
+
+    public static final Block BERRY_CAKE = Blocks.register(createKey("berry_cake"), CakesBlock::new, properties("berry_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+    public static final Block CARROT_CAKE = Blocks.register(createKey("carrot_cake"), CakesBlock::new, properties("carrot_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+    public static final Block CHEESECAKE = Blocks.register(createKey("cheesecake"), CheesecakeBlock::new, properties("cheesecake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+    public static final Block CHOCOLATE_CAKE = Blocks.register(createKey("chocolate_cake"), CakesBlock::new, properties("chocolate_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+    public static final Block MOHNKUCHEN = Blocks.register(createKey("mohnkuchen"), SliceCakeBlock::new, properties("mohnkuchen").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+    public static final Block ICE_CREAM_CAKE = Blocks.register(createKey("ice_cream_cake"), CakesBlock::new, properties("ice_cream_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+    public static final Block ROSE_CAKE = Blocks.register(createKey("rose_cake"), CakesBlock::new, properties("rose_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+    public static final Block BOOK_CAKE = Blocks.register(createKey("book_cake"), BookCakeBlock::new, properties("book_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+    public static final Block PANCAKE_STACK = Blocks.register(createKey("pancake_stack"), PancakeStackBlock::new, properties("pancake_stack").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+    public static final Block CHORUS_CAKE = Blocks.register(createKey("chorus_cake"), ChorusCakeBlock::new, properties("chorus_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+    public static final Block GLOW_BERRY_CAKE = Blocks.register(createKey("glow_berry_cake"), CakesBlock::new, properties("glow_berry_cake").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY).lightLevel((p_152684_) -> {
         return 14 - p_152684_.getValue(CakesBlock.BITES);
-    })));
-    public static final DeferredBlock<Block> BROWNIE_TRAY = BLOCKS.register("brownie_tray", () -> new BrownieTrayBlock(properties("brownie_tray").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
+    }));
+    public static final Block BROWNIE_TRAY = Blocks.register(createKey("brownie_tray"), BrownieTrayBlock::new, properties("brownie_tray").forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+
+    public static void init() {
+
+    }
 }

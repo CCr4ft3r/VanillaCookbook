@@ -1,20 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "minecraft:birch_leaves"
-    },
-    {
-      "item": "minecraft:dandelion"
-    },
-    {
-      "item": "minecraft:dandelion"
-    }
+    "minecraft:bowl",
+    "minecraft:birch_leaves",
+    "minecraft:dandelion",
+    "minecraft:dandelion"
   ],
   "result": {
-   "id": "vanillacookbook:plain_salad"
+    "id": "vanillacookbook:plain_salad"
   }
 }

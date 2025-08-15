@@ -6,23 +6,13 @@
     "WMW"
   ],
   "key": {
-    "E": {
-      "tag": "c:eggs"
-    },
-    "S": {
-      "item": "minecraft:sugar"
-    },
-    "W": {
-      "tag": "c:crops/wheat"
-    },
-    "M": {
-      "tag": "c:foods/milk"
-    },
-    "C": {
-      "item": "minecraft:carrot"
-    }
+    "E": "#c:eggs",
+    "S": "minecraft:sugar",
+    "W": "#c:crops/wheat",
+    "M": "#c:foods/milk",
+    "C": "minecraft:carrot"
   },
   "result": {
-   "id": "vanillacookbook:carrot_cake"
+    "id": "vanillacookbook:carrot_cake"
   }
 }

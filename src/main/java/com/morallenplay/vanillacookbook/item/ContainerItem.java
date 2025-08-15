@@ -27,7 +27,7 @@ public class ContainerItem extends TooltipItem {
 			this.affectPlayer(stack, worldIn, entityLiving);
 		}
 
-		ItemStack containerStack = stack.getCraftingRemainder();
+		ItemStack containerStack = stack.getRecipeRemainder();
 
 		super.finishUsingItem(stack, worldIn, entityLiving);
 		if (entityLiving instanceof ServerPlayer) {

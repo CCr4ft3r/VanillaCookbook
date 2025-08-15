@@ -1,20 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:nether_wart"
-    },
-    {
-      "item": "minecraft:nether_wart"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:nether_wart",
+    "minecraft:nether_wart",
+    "#c:eggs",
+    "minecraft:sugar"
   ],
   "result": {
-   "id": "vanillacookbook:wart_pie"
+    "id": "vanillacookbook:wart_pie"
   }
 }

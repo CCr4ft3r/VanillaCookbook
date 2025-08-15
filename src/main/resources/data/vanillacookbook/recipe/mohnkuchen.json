@@ -6,23 +6,13 @@
     "WMW"
   ],
   "key": {
-    "E": {
-      "tag": "c:eggs"
-    },
-    "S": {
-      "item": "minecraft:sugar"
-    },
-    "W": {
-      "tag": "c:crops/wheat"
-    },
-    "M": {
-      "tag": "c:foods/milk"
-    },
-    "P": {
-      "item": "minecraft:poppy"
-    }
+    "E": "#c:eggs",
+    "S": "minecraft:sugar",
+    "W": "#c:crops/wheat",
+    "M": "#c:foods/milk",
+    "P": "minecraft:poppy"
   },
   "result": {
-   "id": "vanillacookbook:mohnkuchen"
+    "id": "vanillacookbook:mohnkuchen"
   }
 }

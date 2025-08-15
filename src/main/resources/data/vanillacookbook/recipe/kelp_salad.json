@@ -1,23 +1,13 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "tag": "c:foods/save_raw_fish"
-    },
-    {
-      "item": "minecraft:kelp"
-    },
-    {
-      "item": "minecraft:kelp"
-    },
-    {
-      "item": "minecraft:kelp"
-    }
+    "minecraft:bowl",
+    "#c:foods/save_raw_fish",
+    "minecraft:kelp",
+    "minecraft:kelp",
+    "minecraft:kelp"
   ],
   "result": {
-   "id": "vanillacookbook:kelp_salad"
+    "id": "vanillacookbook:kelp_salad"
   }
 }

@@ -6,15 +6,11 @@
     "   "
   ],
   "key": {
-    "W": {
-      "tag": "c:crops/wheat"
-    },
-    "S": {
-      "tag": "c:sunflowers"
-    }
+    "W": "#c:crops/wheat",
+    "S": "#c:sunflowers"
   },
   "result": {
-   "id": "vanillacookbook:sunflower_seed_cookie",
+    "id": "vanillacookbook:sunflower_seed_cookie",
     "count": 8
   }
 }

@@ -1,20 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-		"type": "neoforge:components",
-		"items": "minecraft:potion",
-		"components": {
-			"minecraft:potion_contents": {"potion": "minecraft:water"}}
-	},
-    {
-      "item": "minecraft:sweet_berries"
-    },
-    {
-      "item": "minecraft:sweet_berries"
-    }
+    "minecraft:potion",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries"
   ],
   "result": {
-   "id": "vanillacookbook:berry_juice"
+    "id": "vanillacookbook:berry_juice"
   }
 }

@@ -1,18 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:foods/raw_meat"
-    },
-    {
-      "item": "minecraft:bread"
-    },
-    {
-      "tag": "c:eggs"
-    }
+    "#c:foods/raw_meat",
+    "minecraft:bread",
+    "#c:eggs"
   ],
   "result": {
-   "id": "vanillacookbook:meatloaf",
+    "id": "vanillacookbook:meatloaf",
     "count": 2
   }
 }

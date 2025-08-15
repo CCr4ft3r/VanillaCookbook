@@ -1,9 +1,8 @@
 {
   "type": "minecraft:campfire_cooking",
   "category": "food",
-  "ingredient": {
-    "item": "minecraft:turtle_egg"
-  },
+  "ingredient": ["minecraft:turtle_egg"
+  ],
   "result": {
   "id": "vanillacookbook:cooked_turtle_egg" 
   },

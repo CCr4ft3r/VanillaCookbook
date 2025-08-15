@@ -1,36 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-		"type": "neoforge:components",
-		"items": "minecraft:potion",
-		"components": {
-			"minecraft:potion_contents": {"potion": "minecraft:water"}}
-	},
-    {
-      "type": "neoforge:compound",
-      "children": [
-        {
-          "item": "minecraft:cactus"
-        },
-        {
-          "item": "vanillacookbook:cactus_slice"
-        }
-      ]
-    },
-    {
-      "type": "neoforge:compound",
-      "children": [
-        {
-          "item": "minecraft:cactus"
-        },
-        {
-          "item": "vanillacookbook:cactus_slice"
-        }
-      ]
-    }
+    "minecraft:potion",
+    "#c:foods/cactus",
+    "#c:foods/cactus"
   ],
   "result": {
-   "id": "vanillacookbook:cactus_juice"
+    "id": "vanillacookbook:cactus_juice"
   }
 }

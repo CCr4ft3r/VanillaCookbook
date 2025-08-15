@@ -1,55 +1,13 @@
 {
-  "type": "vanillacookbook:set_remainder",
+  "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:sweet_berries"
-    },
-    {
-      "tag": "c:crops/wheat"
-    },
-	{"type":"neoforge:compound",
-		"children":
-		[
-		  {"item": "minecraft:milk_bucket"},
-		  {"item": "vanillacookbook:milk_bottle"}
-		]
-	},
-    {
-      "item": "minecraft:powder_snow_bucket"
-    },
-    {
-      "item": "minecraft:goat_horn"
-    }
-  ],
-  "contained": [
-    {
-      "id": "minecraft:powder_snow_bucket"
-    },
-    {
-      "id": "minecraft:milk_bucket"
-    },
-    {
-      "id": "vanillacookbook:milk_bottle"
-    },
-    {
-      "id": "minecraft:goat_horn"
-    }
-  ],
-  "container": [
-    {
-      "id": "minecraft:bucket"
-    },
-    {
-      "id": "minecraft:bucket"
-    },
-    {
-      "id": "minecraft:glass_bottle"
-    },
-    {
-      "id": "minecraft:carrot_on_a_stick"
-    }
+    "minecraft:sweet_berries",
+    "#c:crops/wheat",
+    "#c:foods/milk",
+    "minecraft:powder_snow_bucket",
+    "minecraft:goat_horn"
   ],
   "result": {
-   "id": "vanillacookbook:snow_horn"
+    "id": "vanillacookbook:snow_horn"
   }
 }

@@ -1,24 +1,14 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:foods/raw_meat"
-    },
-    {
-      "item": "minecraft:bread"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "tag": "c:foods/milk"
-    },
-    {
-      "tag": "vanillacookbook:hot_spices"
-    }
+    "#c:foods/raw_meat",
+    "minecraft:bread",
+    "#c:eggs",
+    "#c:foods/milk",
+    "#vanillacookbook:hot_spices"
   ],
   "result": {
-   "id": "vanillacookbook:spicy_meatball",
+    "id": "vanillacookbook:spicy_meatball",
     "count": 3
   }
 }

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:melon_slice",
+    "minecraft:apple",
+    "minecraft:carrot",
+    "minecraft:glow_berries",
+    "minecraft:beetroot"
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "type": "minecraft:campfire_cooking",
   "category": "food",
-  "ingredient": {
-    "item": "vanillacookbook:milk_bottle"
-  },
+  "ingredient": [
+"vanillacookbook:milk_bottle"
+  ],
   "result": {
   "id": "vanillacookbook:cheese" 
   },

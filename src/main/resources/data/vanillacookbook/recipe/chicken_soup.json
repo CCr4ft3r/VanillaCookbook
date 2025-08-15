@@ -1,25 +1,12 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "vanillacookbook:fd_config"
-    }
-  ],
-  "type": "minecraft:crafting_shapeless",
+"type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "tag": "c:foods/raw_chicken"
-    }
+    "minecraft:bowl",
+    "minecraft:carrot",
+    "minecraft:carrot",
+    "#c:foods/raw_chicken"
   ],
   "result": {
-   "id": "vanillacookbook:chicken_soup"
+    "id": "vanillacookbook:chicken_soup"
   }
 }

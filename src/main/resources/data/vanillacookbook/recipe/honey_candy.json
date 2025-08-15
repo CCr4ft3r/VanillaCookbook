@@ -1,15 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:honey_bottle",
+    "minecraft:sugar"
   ],
   "result": {
-   "id": "vanillacookbook:honey_candy",
+    "id": "vanillacookbook:honey_candy",
     "count": 2
   }
 }

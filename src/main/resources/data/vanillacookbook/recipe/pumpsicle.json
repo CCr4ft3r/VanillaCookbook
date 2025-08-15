@@ -1,17 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:rods/wooden"
-    },
-    {
-      "item": "vanillacookbook:ice_cream"
-    },
-    {
-      "item": "minecraft:pumpkin"
-    }
+    "#c:rods/wooden",
+    "vanillacookbook:ice_cream",
+    "minecraft:pumpkin"
   ],
   "result": {
-   "id": "vanillacookbook:pumpsicle"
+    "id": "vanillacookbook:pumpsicle"
   }
 }

@@ -6,15 +6,11 @@
     "   "
   ],
   "key": {
-    "W": {
-      "tag": "c:crops/wheat"
-    },
-    "P": {
-      "item": "minecraft:pumpkin"
-    }
+    "W": "#c:crops/wheat",
+    "P": "minecraft:pumpkin"
   },
   "result": {
-   "id": "vanillacookbook:pumpkin_cookie",
+    "id": "vanillacookbook:pumpkin_cookie",
     "count": 8
   }
 }

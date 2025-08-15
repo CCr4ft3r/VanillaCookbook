@@ -1,23 +1,13 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:rotten_flesh"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:spider_eye"
-    },
-    {
-      "item": "minecraft:poisonous_potato"
-    }
+    "minecraft:rotten_flesh",
+    "#c:eggs",
+    "minecraft:sugar",
+    "minecraft:spider_eye",
+    "minecraft:poisonous_potato"
   ],
   "result": {
-   "id": "vanillacookbook:poisonous_pie"
+    "id": "vanillacookbook:poisonous_pie"
   }
 }

@@ -1,23 +1,12 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "vanillacookbook:np_config"
-    }
-  ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:cocoa_beans"
-    },
-    {
-      "tag": "c:foods/milk"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:cocoa_beans",
+    "#c:foods/milk",
+    "minecraft:sugar"
   ],
   "result": {
-   "id": "vanillacookbook:chocolate",
+    "id": "vanillacookbook:chocolate",
     "count": 4
   }
 }

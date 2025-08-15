@@ -1,28 +1,13 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "vanillacookbook:np_config"
-    }
-  ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:cookie"
-    },
-    {
-      "item": "minecraft:cookie"
-    },
-    {
-      "item": "vanillacookbook:ice_cream"
-    },
-    {
-      "item": "vanillacookbook:chocolate_ice_cream"
-    },
-    {
-      "item": "vanillacookbook:berry_ice_cream"
-    }
+    "minecraft:cookie",
+    "minecraft:cookie",
+    "vanillacookbook:ice_cream",
+    "vanillacookbook:chocolate_ice_cream",
+    "vanillacookbook:berry_ice_cream"
   ],
   "result": {
-   "id": "vanillacookbook:neapolitan_ice_cream"
+    "id": "vanillacookbook:neapolitan_ice_cream"
   }
 }

@@ -1,20 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-		"type": "neoforge:components",
-		"items": "minecraft:potion",
-		"components": {
-			"minecraft:potion_contents": {"potion": "minecraft:water"}}
-	},
-    {
-      "item": "minecraft:cherry_leaves"
-    },
-    {
-      "item": "minecraft:cherry_leaves"
-    }
+    "minecraft:potion",
+    "minecraft:cherry_leaves",
+    "minecraft:cherry_leaves"
   ],
   "result": {
-   "id": "vanillacookbook:cherry_blossom_tea"
+    "id": "vanillacookbook:cherry_blossom_tea"
   }
 }

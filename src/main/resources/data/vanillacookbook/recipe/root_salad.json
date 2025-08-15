@@ -1,17 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "minecraft:crimson_roots"
-    },
-    {
-      "item": "minecraft:warped_roots"
-    }
+    "minecraft:bowl",
+    "minecraft:crimson_roots",
+    "minecraft:warped_roots"
   ],
   "result": {
-   "id": "vanillacookbook:root_salad"
+    "id": "vanillacookbook:root_salad"
   }
 }

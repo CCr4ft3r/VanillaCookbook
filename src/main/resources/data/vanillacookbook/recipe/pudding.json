@@ -1,20 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "tag": "c:foods/milk"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:bowl",
+    "#c:eggs",
+    "#c:foods/milk",
+    "minecraft:sugar"
   ],
   "result": {
-   "id": "vanillacookbook:pudding"
+    "id": "vanillacookbook:pudding"
   }
 }

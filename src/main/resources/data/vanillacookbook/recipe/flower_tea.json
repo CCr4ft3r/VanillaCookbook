@@ -1,29 +1,14 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-		"type": "neoforge:components",
-		"items": "minecraft:potion",
-		"components": {
-			"minecraft:potion_contents": {"potion": "minecraft:water"}}
-	},
-    {
-      "item": "minecraft:dandelion"
-    },
-    {
-      "item": "minecraft:cornflower"
-    },
-    {
-      "item": "minecraft:sunflower"
-    },
-    {
-      "item": "minecraft:lilac"
-    },
-    {
-      "item": "minecraft:rose_bush"
-    }
+    "minecraft:potion",
+    "minecraft:dandelion",
+    "minecraft:cornflower",
+    "minecraft:sunflower",
+    "minecraft:lilac",
+    "minecraft:rose_bush"
   ],
   "result": {
-   "id": "vanillacookbook:flower_tea"
+    "id": "vanillacookbook:flower_tea"
   }
 }

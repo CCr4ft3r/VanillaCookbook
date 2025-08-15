@@ -1,15 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:foods/cooked_chicken"
-    },
-    {
-      "tag": "vanillacookbook:hot_spices"
-    }
+    "#c:foods/cooked_chicken",
+    "#vanillacookbook:hot_spices"
   ],
   "result": {
-   "id": "vanillacookbook:hot_chicken_drumstick",
+    "id": "vanillacookbook:hot_chicken_drumstick",
     "count": 2
   }
 }

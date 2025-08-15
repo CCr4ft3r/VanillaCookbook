@@ -19,6 +19,6 @@ public class GoldenHoeApplesCondition implements LootItemCondition {
 
 	@Override
 	public LootItemConditionType getType() {
-		return ConditionRegistry.GOLDEN_HOE_APPLES.get();
-	}
+		return ConditionRegistry.GOLDEN_HOE_APPLES;
+    }
 }

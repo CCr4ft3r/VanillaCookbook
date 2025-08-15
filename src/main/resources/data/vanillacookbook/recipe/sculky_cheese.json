@@ -1,20 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:sculk_vein"
-    },
-	{
-      "item": "minecraft:sculk_vein"
-    },
-	{
-      "item": "minecraft:sculk_vein"
-    },
-    {
-      "item": "vanillacookbook:cheese"
-    }
+    "minecraft:sculk_vein",
+    "minecraft:sculk_vein",
+    "minecraft:sculk_vein",
+    "vanillacookbook:cheese"
   ],
   "result": {
-   "id": "vanillacookbook:sculky_cheese"
+    "id": "vanillacookbook:sculky_cheese"
   }
 }

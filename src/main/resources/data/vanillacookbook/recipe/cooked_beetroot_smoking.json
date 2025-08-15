@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smoking",
   "category": "food",
-  "ingredient": {
-    "item": "minecraft:beetroot"
-  },
+  "ingredient": [
+"minecraft:beetroot"
+  ],
   "result": {
   "id": "vanillacookbook:cooked_beetroot" 
   },

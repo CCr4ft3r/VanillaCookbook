@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "vanillacookbook",
+  "version": "2.3.2",
+  "name": "Vanilla Cookbook",
+  "description": "A mod expanding food while staying close to vanilla Minecraft.",
+  "authors": ["Moralle"],
+  "contact": {},
+  "license": "https://github.com/Moralle/VanillaCookbook/blob/main/LICENCE",
+  "icon": "assets/vanillacookbook/textures/item/book_cake.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+    ],
+    "client": [
+    ],
+    "main": [
+      "com.morallenplay.vanillacookbook.VanillaCookbook"
+    ]
+  },
+  "mixins": [
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.4",
+    "fabric": "*",
+    "minecraft": "1.21.7"
+  }
+}

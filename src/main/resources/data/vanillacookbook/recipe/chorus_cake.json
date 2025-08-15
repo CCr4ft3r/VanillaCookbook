@@ -6,23 +6,13 @@
     "WMW"
   ],
   "key": {
-    "E": {
-      "tag": "c:eggs"
-    },
-    "S": {
-      "item": "minecraft:sugar"
-    },
-    "W": {
-      "tag": "c:crops/wheat"
-    },
-    "M": {
-      "tag": "c:foods/milk"
-    },
-    "C": {
-      "item": "minecraft:chorus_fruit"
-    }
+    "E": "#c:eggs",
+    "S": "minecraft:sugar",
+    "W": "#c:crops/wheat",
+    "M": "#c:foods/milk",
+    "C": "minecraft:chorus_fruit"
   },
   "result": {
-   "id": "vanillacookbook:chorus_cake"
+    "id": "vanillacookbook:chorus_cake"
   }
 }

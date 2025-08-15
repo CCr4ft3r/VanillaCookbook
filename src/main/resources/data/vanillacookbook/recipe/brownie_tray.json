@@ -1,26 +1,14 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-  	{
-      "item": "vanillacookbook:brownie"
-    },
-    {
-      "item": "vanillacookbook:brownie"
-    },
-    {
-      "item": "vanillacookbook:brownie"
-    },
-    {
-      "item": "vanillacookbook:brownie"
-    },
-    {
-      "item": "vanillacookbook:brownie"
-    },
-    {
-      "item": "vanillacookbook:brownie"
-    }
+    "vanillacookbook:brownie",
+    "vanillacookbook:brownie",
+    "vanillacookbook:brownie",
+    "vanillacookbook:brownie",
+    "vanillacookbook:brownie",
+    "vanillacookbook:brownie"
   ],
   "result": {
-   "id": "vanillacookbook:brownie_tray"
+    "id": "vanillacookbook:brownie_tray"
   }
 }

@@ -1,17 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:slime_ball"
-    }
+    "minecraft:bowl",
+    "minecraft:sugar",
+    "minecraft:slime_ball"
   ],
   "result": {
-   "id": "vanillacookbook:jelly"
+    "id": "vanillacookbook:jelly"
   }
 }

@@ -1,22 +1,11 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "vanillacookbook:fd_config"
-    }
-  ],
-  "type": "minecraft:crafting_shapeless",
+"type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "tag": "c:foods/save_raw_fish"
-    },
-    {
-      "tag": "c:foods/save_raw_fish"
-    }
+    "minecraft:bowl",
+    "#c:foods/save_raw_fish",
+    "#c:foods/save_raw_fish"
   ],
   "result": {
-   "id": "vanillacookbook:fish_stew"
+    "id": "vanillacookbook:fish_stew"
   }
 }

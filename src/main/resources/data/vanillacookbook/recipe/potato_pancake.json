@@ -1,17 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "ingredients": [  	
-    {
-      "item": "minecraft:potato"
-    },
-  	{
-      "tag": "c:crops/wheat"
-    },
-    {
-      "tag": "c:eggs"
-    }
+  "ingredients": [
+    "minecraft:potato",
+    "#c:crops/wheat",
+    "#c:eggs"
   ],
   "result": {
-   "id": "vanillacookbook:potato_pancake"
+    "id": "vanillacookbook:potato_pancake"
   }
 }

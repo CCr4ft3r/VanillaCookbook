@@ -1,17 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:rods/wooden"
-    },
-    {
-      "item": "minecraft:glow_berries"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    }
+    "#c:rods/wooden",
+    "minecraft:glow_berries",
+    "minecraft:honey_bottle"
   ],
   "result": {
-   "id": "vanillacookbook:glazed_glow_berries"
+    "id": "vanillacookbook:glazed_glow_berries"
   }
 }

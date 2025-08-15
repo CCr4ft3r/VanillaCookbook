@@ -1,20 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:sweet_berries"
-    },
-    {
-      "item": "minecraft:sweet_berries"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "#c:eggs",
+    "minecraft:sugar"
   ],
   "result": {
-   "id": "vanillacookbook:berry_pie"
+    "id": "vanillacookbook:berry_pie"
   }
 }
